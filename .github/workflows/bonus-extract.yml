@@ -45,7 +45,7 @@ permissions:
 
 jobs:
   prepare:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, torbox-range-runner]
     timeout-minutes: 10
     outputs:
       matrix: ${{ steps.parts.outputs.matrix }}
@@ -87,7 +87,7 @@ jobs:
 
   probe:
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, torbox-range-runner]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -110,7 +110,7 @@ jobs:
 
   extract:
     needs: [prepare, probe]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, torbox-range-runner]
     timeout-minutes: 355
     strategy:
       fail-fast: false

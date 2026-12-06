@@ -61,7 +61,7 @@ permissions:
 
 jobs:
   prepare:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, torbox-range-runner]
     timeout-minutes: 10
     outputs:
       mode: ${{ steps.cfg.outputs.mode }}
@@ -95,7 +95,7 @@ jobs:
   list:
     needs: prepare
     if: ${{ needs.prepare.outputs.mode == 'list' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, torbox-range-runner]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -115,7 +115,7 @@ jobs:
   transfer:
     needs: prepare
     if: ${{ needs.prepare.outputs.mode == 'extract-one' || needs.prepare.outputs.mode == 'slice-upload' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, torbox-range-runner]
     timeout-minutes: 355
     strategy:
       fail-fast: false
@@ -220,7 +220,7 @@ jobs:
   repair:
     needs: prepare
     if: ${{ needs.prepare.outputs.mode == 'repair-companions' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, torbox-range-runner]
     timeout-minutes: 120
     strategy:
       fail-fast: false
